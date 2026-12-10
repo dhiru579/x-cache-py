@@ -29,3 +29,23 @@ def x_lru_cache(capacity=100):
 
     return x_dec
 
+
+def x_fifo_cache(capacity=100):
+    """FIFO Cache"""
+    cache_data = OrderedDict()
+
+    def x_dec(func):
+        def runner(*args, **kwargs):
+            cache_key = _make_key(args, kwargs, typed=False)
+            if cache_key in cache_data:
+                response = cache_data[cache_key]
+            else:
+                response = func(*args, **kwargs)
+                cache_data[cache_key] = response
+                if len(cache_data) > capacity:
+                    cache_data.popitem(last=False)
+            return response
+
+        return runner
+
+    return x_dec
