@@ -1,4 +1,4 @@
-from x_cache_py import x_lru_cache, x_fifo_cache
+from x_cache_py import x_lru_cache, x_fifo_cache, x_mtc_cache
 import time
 
 
@@ -82,3 +82,38 @@ def test_x_fifo_cache():
         start_time = time.time()
         wait_for_1sec(i)
         assert int(time.time() - start_time) > 0
+
+
+def test_x_mtc_cache():
+
+    @x_mtc_cache(capacity=3)
+    def wait_for_1sec(arg1: int) -> int:
+        time.sleep(arg1 % 3)
+        return arg1
+
+    time_slots = [2, 4, 5, 8]
+    for i in time_slots:
+        assert i == wait_for_1sec(i)
+
+    # cached values
+    for i in [2, 5, 8]:
+        start_time = time.time()
+        wait_for_1sec(i)
+        assert int(time.time() - start_time) < 1
+
+    # non-cached values
+    for i in [4]:
+        start_time = time.time()
+        wait_for_1sec(i)
+        assert int(time.time() - start_time) > 0
+
+    # update cache
+    time_slots = [2, 10]
+    for i in time_slots:
+        assert i == wait_for_1sec(i)
+
+    # cached values
+    for i in [2, 5, 8]:
+        start_time = time.time()
+        wait_for_1sec(i)
+        assert int(time.time() - start_time) < 1

@@ -7,7 +7,9 @@ authors = [
     { name = "d", email = "dhiru579@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pytest>=9.2.0",
+]
 
 [build-system]
 requires = ["uv_build>=0.9.7,<0.10.0"]
