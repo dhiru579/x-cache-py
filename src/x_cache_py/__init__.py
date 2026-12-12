@@ -51,8 +51,8 @@ def x_fifo_cache(capacity=100):
     return x_dec
 
 
-def x_mtc_cache(capacity=100):
-    """MTC Cache - Most Time Consuming"""
+def x_ltc_cache(capacity=100):
+    """LTC Cache - Least Time Consuming"""
     cache_data = dict()
     keys = list()
 
