@@ -64,7 +64,7 @@ def x_mtc_cache(capacity=100):
             else:
                 start_time = time.time()
                 response = func(*args)
-                time_taken = int(time.time() - start_time)
+                time_taken = time.time() - start_time
                 if len(cache_data) < capacity:
                     cache_data[cache_key] = response
                     bisect.insort(keys, (time_taken, cache_key))
