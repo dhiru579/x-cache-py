@@ -53,11 +53,11 @@ fibonacci(500) # now fibonacci uses LRU cache
 
 The library provides the following Caching Decorators:
 
-| Cache Decorators   | Eviction Policy                             |
-| ------------------ | ------------------------------------------- |
-| x_lru_cache        | Least Recently Used cache is evicted        |
-| x_fifo_cache       | First arrived cache is evicted              |
-| x_ltc_cache        | Least Time Consuming cache cache is evicted |
+| Cache Decorators | Eviction Policy                             |
+| ---------------- | ------------------------------------------- |
+| x_lru_cache      | Least Recently Used cache is evicted        |
+| x_fifo_cache     | First arrived cache is evicted              |
+| x_ltc_cache      | Least Time Consuming cache cache is evicted |
 
 ### Arguments
 
@@ -69,4 +69,4 @@ All decorators accept the following common argument:
 
 ### Notes
 
-- to generate key for cache, `functools._make_key` is used (which is also used by `functools.lru_cache`)  
+- to generate key for cache, `functools._make_key` is used (which is also used by `functools.lru_cache`)
