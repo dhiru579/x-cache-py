@@ -40,7 +40,7 @@ Once installed, you can import the library into your Python project:
 ```python
 import x_cache_py
 
-@x_cache_py.x_lru_cache(capacity=100)
+@x_cache_py.LruCache(capacity=100)
 def fibonacci(n):
     if n < 2:
         return n
@@ -53,11 +53,11 @@ fibonacci(500) # now fibonacci uses LRU cache
 
 The library provides the following Caching Decorators:
 
-| Cache Decorators | Eviction Policy                             |
-| ---------------- | ------------------------------------------- |
-| x_lru_cache      | Least Recently Used cache is evicted        |
-| x_fifo_cache     | First arrived cache is evicted              |
-| x_ltc_cache      | Least Time Consuming cache cache is evicted |
+| Cache Decorators | Eviction Policy                       |
+| ---------------- | ------------------------------------- |
+| LruCache         | Least Recently Used cache is evicted  |
+| FifoCache        | First arrived cache is evicted        |
+| LtcCache         | Least Time Consuming cache is evicted |
 
 ### Arguments
 
