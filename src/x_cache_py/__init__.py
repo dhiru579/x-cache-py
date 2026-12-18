@@ -6,6 +6,39 @@ import bisect
 import time
 from collections import OrderedDict
 from functools import _make_key
+from abc import ABC, abstractmethod
+
+
+class Cache:
+    """Base Cache Class"""
+
+    def __init__(self, capacity=100):
+        self._capacity = capacity
+        self._cache_data = OrderedDict()
+
+    def _fetch_cache(self, key):
+        """fetches the cache data based on key"""
+        return self._cache_data.get(key)
+
+    def _generate_key(self, args, kwargs):
+        """generates key based on args and kwargs (uses functools._make_key)"""
+        return _make_key(args, kwargs, typed=False)
+
+    def _is_cache_hit(self, key):
+        """checks if key is availble in cache"""
+        return key in self._cache_data
+
+    def _set_cache(self, key, value):
+        """sets the cache with key and value"""
+        self._cache_data[key] = value
+
+    def _cache_count(self):
+        """fetches the number of caches"""
+        return len(self._cache_data)
+
+    @abstractmethod
+    def __call__(self, function):
+        pass
 
 
 def x_lru_cache(capacity=100):
