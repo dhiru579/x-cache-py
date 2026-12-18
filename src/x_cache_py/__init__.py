@@ -35,7 +35,7 @@ class Cache:
         """fetches the number of caches"""
         return len(self._cache_data)
 
-    def __call__(self, function, timed=False):
+    def __call__(self, function):
         def runner(*args, **kwargs):
             time_taken = 0
             cache_key = self._generate_key(args, kwargs)
@@ -43,13 +43,11 @@ class Cache:
             if self._is_cache_hit(cache_key):
                 resp = self._fetch_cache(cache_key)
             else:
-                time_taken = 0
                 start_time = time.time()
 
                 resp = function(*args, **kwargs)
-                if timed:
-                    time_taken = time.time() - start_time
 
+                time_taken = time.time() - start_time
                 self._set_cache(cache_key, resp, time_taken)
 
             return resp
