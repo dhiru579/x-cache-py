@@ -1,4 +1,4 @@
-from x_cache_py import x_lru_cache, x_fifo_cache, x_ltc_cache
+from x_cache_py import LruCache, LtcCache, FifoCache
 import time
 
 
@@ -7,9 +7,9 @@ def wait_for_10thsec(seconds: int) -> int:
     return seconds
 
 
-def test_x_lru_cache():
+def test_lru_cache():
 
-    cache = x_lru_cache(capacity=2)
+    cache = LruCache(capacity=2)
     wait_for_sec_cached = cache(wait_for_10thsec)
     time_slots = [2, 3, 2, 4]
     for i in time_slots:
@@ -45,9 +45,9 @@ def test_x_lru_cache():
         assert time.time() - start_time > 0
 
 
-def test_x_fifo_cache():
+def test_fifo_cache():
 
-    cache = x_fifo_cache(capacity=2)
+    cache = FifoCache(capacity=2)
     wait_for_sec_cached = cache(wait_for_10thsec)
 
     time_slots = [2, 3, 2, 4]
@@ -84,9 +84,9 @@ def test_x_fifo_cache():
         assert time.time() - start_time > 0
 
 
-def test_x_ltc_cache():
+def test_ltc_cache():
 
-    cache = x_ltc_cache(capacity=3)
+    cache = LtcCache(capacity=3)
     wait_for_sec_cached = cache(wait_for_10thsec)
 
     time_slots = [2, 4, 5, 8]
